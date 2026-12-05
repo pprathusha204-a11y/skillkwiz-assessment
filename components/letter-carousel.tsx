@@ -77,7 +77,7 @@ export default function LetterCarousel() {
                 <div className="absolute inset-0 bg-gradient-to-r from-[#092c55]/80 via-[#092c55]/55 to-[#092c55]/10 sm:from-[#092c55]/75 sm:via-[#092c55]/40 sm:to-transparent" />
               </div>
 
-              <div className="relative z-10 flex h-full max-w-3xl flex-col justify-center px-8 pb-8 pt-4 sm:px-14 sm:pb-10">
+              <div className="relative z-10 flex h-full max-w-3xl flex-col justify-center px-16 pb-8 pt-4 sm:px-14 sm:pb-10">
                 {/* Letters row */}
                 <div className="flex items-center gap-1.5 pb-6 sm:gap-3 sm:pb-7">
                   {slide.letters.map((letter, letterIndex) => (
