@@ -51,11 +51,12 @@ export default function LetterCarousel() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="relative overflow-hidden rounded-xl bg-white shadow-lg">
-        <div className="relative h-[280px] w-full sm:h-[320px] lg:h-[360px]">
+        <div className="relative h-[360px] w-full sm:h-[340px] lg:h-[380px]">
           {slides.map((slide, index) => (
             <div
               key={index}
-              className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
+              aria-hidden={index !== currentSlide}
+              className={`absolute inset-0 h-full w-full transition-[opacity,transform] duration-500 ease-in-out ${
                 index === currentSlide
                   ? "opacity-100 translate-x-0"
                   : index < currentSlide
@@ -63,25 +64,26 @@ export default function LetterCarousel() {
                   : "opacity-0 translate-x-full"
               }`}
             >
-              {/* Background Image with Overlay */}
-              <div className="absolute inset-0 z-0">
+              <div className="absolute inset-0">
                 <Image
                   src={slide.backgroundImage}
                   alt={`${slide.title} background`}
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
+                  sizes="(max-width: 1280px) 100vw, 1152px"
+                  quality={90}
                   priority={index === 0}
                 />
-                <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#092c55]/80 via-[#092c55]/55 to-[#092c55]/10 sm:from-[#092c55]/75 sm:via-[#092c55]/40 sm:to-transparent" />
               </div>
 
-              <div className="flex flex-col h-full relative z-10">
+              <div className="relative z-10 flex h-full max-w-3xl flex-col justify-center px-8 pb-8 pt-4 sm:px-14 sm:pb-10">
                 {/* Letters row */}
-                <div className="flex justify-center items-center gap-1 px-8 py-8 sm:gap-4 sm:px-10">
+                <div className="flex items-center gap-1.5 pb-6 sm:gap-3 sm:pb-7">
                   {slide.letters.map((letter, letterIndex) => (
                     <div
                       key={letterIndex}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#00418d] to-[#0066cc] text-xl font-bold text-white shadow-md transition-transform duration-300 hover:scale-110 sm:h-16 sm:w-16 sm:text-3xl md:h-20 md:w-20 md:text-4xl"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#00418d] to-[#0066cc] text-xl font-bold text-white shadow-md transition-transform duration-300 hover:scale-110 sm:h-14 sm:w-14 sm:text-2xl md:h-16 md:w-16 md:text-3xl"
                     >
                       {letter}
                     </div>
@@ -89,11 +91,11 @@ export default function LetterCarousel() {
                 </div>
 
                 {/* Content */}
-                <div className="text-center px-6 py-4">
-                  <h3 className="text-2xl font-bold text-white mb-2">
+                <div className="max-w-xl rounded-xl border border-white/20 bg-[#092c55]/45 px-4 py-3 text-left shadow-lg backdrop-blur-[1px] sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none sm:backdrop-blur-none">
+                  <h3 className="mb-2 text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl">
                     {slide.title}
                   </h3>
-                  <p className="text-white/90">{slide.description}</p>
+                  <p className="max-w-lg text-sm leading-relaxed text-white sm:text-base md:text-lg">{slide.description}</p>
                 </div>
               </div>
             </div>
@@ -102,15 +104,17 @@ export default function LetterCarousel() {
 
         {/* Navigation buttons */}
         <button
+          type="button"
           onClick={() => setCurrentSlide((previous) => (previous - 1 + slides.length) % slides.length)}
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
+          className="absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00418d] sm:left-4"
           aria-label="Previous slide"
         >
           <ChevronLeft className="h-6 w-6 text-[#00418d]" />
         </button>
         <button
+          type="button"
           onClick={() => setCurrentSlide((previous) => (previous + 1) % slides.length)}
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
+          className="absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00418d] sm:right-4"
           aria-label="Next slide"
         >
           <ChevronRight className="h-6 w-6 text-[#00418d]" />
@@ -120,9 +124,11 @@ export default function LetterCarousel() {
         <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
           {slides.map((_, index) => (
             <button
+              type="button"
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`w-2.5 h-2.5 rounded-full transition-all ${
+              aria-current={index === currentSlide ? "true" : undefined}
+              className={`h-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
                 index === currentSlide ? "bg-[#f73e5d] w-8" : "bg-white/70"
               }`}
               aria-label={`Go to slide ${index + 1}`}
