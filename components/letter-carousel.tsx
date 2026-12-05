@@ -41,7 +41,7 @@ export default function LetterCarousel() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="relative overflow-hidden rounded-xl bg-white shadow-lg">
-        <div className="relative h-[360px] w-full sm:h-[340px] lg:h-[380px]">
+        <div className="relative h-[360px] w-full sm:h-[380px] lg:h-[400px]">
           {slides.map((slide, index) => (
             <div
               key={index}
@@ -54,23 +54,24 @@ export default function LetterCarousel() {
                   : "opacity-0 translate-x-full"
               }`}
             >
-              <div className="absolute inset-0">
+              <div className="absolute inset-x-0 bottom-10 top-[76px] md:bottom-10 md:left-[36%] md:top-0">
                 <Image
                   src={slide.backgroundImage}
                   alt={`${slide.title} background`}
                   fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1280px) 100vw, 1152px"
+                  className="object-contain object-center md:object-right-bottom"
+                  sizes="(max-width: 767px) 100vw, 64vw"
                   quality={90}
                   priority={index === 0}
                 />
               </div>
 
-              <div className="absolute inset-x-0 top-12 z-10 px-5 sm:top-16 sm:px-8 lg:px-10">
-                <div className="max-w-fit rounded-md bg-white/80 px-3 py-2 sm:bg-transparent sm:px-0 sm:py-0">
-                  <h3 className="bg-gradient-to-r from-blue-600 to-yellow-500 bg-clip-text text-2xl font-extrabold leading-tight text-transparent sm:text-3xl md:text-4xl">
+              <div className="absolute left-4 top-4 z-10 sm:left-6 sm:top-5 md:left-8 md:top-8 md:max-w-[32%] lg:left-10">
+                <div className="max-w-fit rounded-md bg-white/95 px-3 py-2 shadow-sm sm:px-4 sm:py-3">
+                  <h3 className="text-2xl font-extrabold leading-tight text-[#00418d] sm:text-3xl md:text-4xl">
                     {slide.title}
                   </h3>
+                  <div className="mt-2 h-1 w-12 rounded-full bg-[#f6c648] sm:w-16" />
                 </div>
               </div>
             </div>
@@ -81,7 +82,7 @@ export default function LetterCarousel() {
         <button
           type="button"
           onClick={() => setCurrentSlide((previous) => (previous - 1 + slides.length) % slides.length)}
-          className="absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00418d] sm:left-4"
+          className="absolute left-2 top-[58%] z-20 -translate-y-1/2 rounded-full bg-white/95 p-2 shadow-md transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00418d] sm:left-4 md:top-1/2"
           aria-label="Previous slide"
         >
           <ChevronLeft className="h-6 w-6 text-[#00418d]" />
@@ -89,21 +90,21 @@ export default function LetterCarousel() {
         <button
           type="button"
           onClick={() => setCurrentSlide((previous) => (previous + 1) % slides.length)}
-          className="absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00418d] sm:right-4"
+          className="absolute right-2 top-[58%] z-20 -translate-y-1/2 rounded-full bg-white/95 p-2 shadow-md transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00418d] sm:right-4 md:top-1/2"
           aria-label="Next slide"
         >
           <ChevronRight className="h-6 w-6 text-[#00418d]" />
         </button>
 
         {/* Indicators */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
+        <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 justify-center gap-2 rounded-full bg-white/90 px-3 py-2 shadow-sm">
           {slides.map((_, index) => (
             <button
               type="button"
               key={index}
               onClick={() => setCurrentSlide(index)}
               aria-current={index === currentSlide ? "true" : undefined}
-              className={`h-2.5 w-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
+              className={`h-2.5 w-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00418d] ${
                 index === currentSlide ? "bg-[#f73e5d] w-8" : "bg-[#00418d]/70"
               }`}
               aria-label={`Go to slide ${index + 1}`}
