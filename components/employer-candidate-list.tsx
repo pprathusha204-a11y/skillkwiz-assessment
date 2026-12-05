@@ -4,6 +4,14 @@ import { useState } from "react";
 import { Search, MapPin } from "lucide-react";
 
 export default function EmployerCandidateList() {
+  const [candidateQuery, setCandidateQuery] = useState("");
+  const [locationQuery, setLocationQuery] = useState("");
+  const [jobFamily, setJobFamily] = useState("");
+  const [activeFilters, setActiveFilters] = useState({
+    candidate: "",
+    location: "",
+    jobFamily: "",
+  });
   const [selectedGender, setSelectedGender] = useState<
     "male" | "female" | "both"
   >("male");
@@ -22,7 +30,7 @@ export default function EmployerCandidateList() {
       id: 1,
       name: "K. Pradeep Kishor",
       initial: "P",
-      company: "SkillKwizz",
+      company: "SkillKwiz",
       skills: ["C#", "Java", "SQL"],
       percentile: 85,
       location: "Bangalore",
@@ -32,7 +40,7 @@ export default function EmployerCandidateList() {
       id: 2,
       name: "Manoj",
       initial: "M",
-      company: "SkillKwizz",
+      company: "SkillKwiz",
       skills: ["C#", "Java", "SQL"],
       percentile: 85,
       location: "Bangalore",
@@ -42,7 +50,7 @@ export default function EmployerCandidateList() {
       id: 3,
       name: "Kasiro",
       initial: "M",
-      company: "SkillKwizz",
+      company: "SkillKwiz",
       skills: ["C#", "Java", "SQL"],
       percentile: 85,
       location: "Bangalore",
@@ -52,13 +60,36 @@ export default function EmployerCandidateList() {
       id: 4,
       name: "Ravi",
       initial: "R",
-      company: "SkillKwizz",
+      company: "SkillKwiz",
       skills: ["C#", "Java", "SQL"],
       percentile: 85,
       location: "Bangalore",
       color: "bg-blue-800",
     },
   ];
+  const filteredCandidates = candidates.filter((candidate) => {
+    const matchesCandidate =
+      !activeFilters.candidate ||
+      candidate.name.toLowerCase().includes(activeFilters.candidate) ||
+      candidate.skills.some((skill) =>
+        skill.toLowerCase().includes(activeFilters.candidate),
+      );
+    const matchesLocation =
+      !activeFilters.location ||
+      candidate.location.toLowerCase().includes(activeFilters.location);
+    const matchesJobFamily =
+      !activeFilters.jobFamily || activeFilters.jobFamily === "software";
+    const matchesSkills =
+      selectedSkills.length === 0 ||
+      selectedSkills.some((skill) => candidate.skills.includes(skill));
+
+    return (
+      matchesCandidate &&
+      matchesLocation &&
+      matchesJobFamily &&
+      matchesSkills
+    );
+  });
 
   return (
     <div className="text-white">
@@ -69,7 +100,9 @@ export default function EmployerCandidateList() {
             <Search className="w-5 h-5 mr-2 text-gray-400" />
             <input
               type="text"
-              placeholder="Candidate Email ID/Phone/Skill"
+              placeholder="Candidate name or skill"
+              value={candidateQuery}
+              onChange={(event) => setCandidateQuery(event.target.value)}
               className="bg-transparent w-full focus:outline-none text-white"
             />
           </div>
@@ -78,12 +111,14 @@ export default function EmployerCandidateList() {
             <input
               type="text"
               placeholder="Location"
+              value={locationQuery}
+              onChange={(event) => setLocationQuery(event.target.value)}
               className="bg-transparent w-full focus:outline-none text-white"
             />
           </div>
           <div className="flex items-center border-b border-gray-600 px-4 py-3 md:border-b-0 md:border-r">
             <div className="relative w-full">
-              <select className="w-full bg-transparent appearance-none focus:outline-none text-white">
+              <select value={jobFamily} onChange={(event) => setJobFamily(event.target.value)} className="w-full bg-transparent appearance-none focus:outline-none text-white">
                 <option value="">Job Family</option>
                 <option value="software">Software Development</option>
                 <option value="data">Data Science</option>
@@ -108,8 +143,8 @@ export default function EmployerCandidateList() {
             </div>
           </div>
           <div className="flex items-center justify-between px-4 py-3">
-            <button className="text-white hover:text-gray-300">Clear</button>
-            <button className="bg-[#00bcd4] text-white px-6 py-1 rounded-full hover:bg-[#00a5bb]">
+            <button type="button" onClick={() => { setCandidateQuery(""); setLocationQuery(""); setJobFamily(""); setActiveFilters({ candidate: "", location: "", jobFamily: "" }); setSelectedSkills([]); setSelectedGender("both"); }} className="text-white hover:text-gray-300">Clear</button>
+            <button type="button" onClick={() => setActiveFilters({ candidate: candidateQuery.trim().toLowerCase(), location: locationQuery.trim().toLowerCase(), jobFamily })} className="bg-[#00bcd4] text-white px-6 py-1 rounded-full hover:bg-[#00a5bb]">
               Search
             </button>
           </div>
@@ -210,7 +245,7 @@ export default function EmployerCandidateList() {
 
         {/* Candidate List */}
         <div className="space-y-4 md:col-span-3">
-          {candidates.map((candidate) => (
+          {filteredCandidates.map((candidate) => (
             <div key={candidate.id} className="bg-[#4a63b3]/80 rounded-lg p-4">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-start">
@@ -244,6 +279,7 @@ export default function EmployerCandidateList() {
               </div>
             </div>
           ))}
+          {filteredCandidates.length === 0 && <p role="status" className="rounded-lg bg-[#4a63b3]/80 p-4">No candidates match these filters.</p>}
         </div>
       </div>
     </div>

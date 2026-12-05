@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Play } from "lucide-react";
+import Link from "next/link";
 
 export default function AboutPage() {
   return (
@@ -27,9 +27,9 @@ export default function AboutPage() {
             Workforce.
           </p>
           <div className="flex justify-center">
-            <button className="bg-[#f73e5d] text-white px-8 py-3 rounded-md font-medium hover:bg-opacity-90 transition-all">
+            <Link href="/services?signup=employee" className="bg-[#f73e5d] text-white px-8 py-3 rounded-md font-medium hover:bg-opacity-90 transition-all">
               Sign Up
-            </button>
+            </Link>
           </div>
         </div>
         <div className="absolute right-0 top-0 h-full w-1/2 opacity-20">

@@ -43,6 +43,7 @@ export default function SuccessMessage({
         <p className="mx-auto mb-8 max-w-md text-gray-300">{message}</p>
 
         <button
+          type="button"
           onClick={onContinue}
           className="rounded-md bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] px-10 py-3 font-medium text-white hover:opacity-90"
         >

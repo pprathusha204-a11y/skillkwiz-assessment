@@ -14,7 +14,7 @@ export default function EmployeeRegistration({
   const [phoneOtpSent, setPhoneOtpSent] = useState(false);
 
   return (
-    <div className="text-white">
+    <form className="text-white" onSubmit={(event) => { event.preventDefault(); onNext(); }} onReset={() => { setEmailOtpSent(false); setPhoneOtpSent(false); }}>
       <h1 className="text-3xl font-semibold text-center mb-8">
         Employee Registration
       </h1>
@@ -47,6 +47,7 @@ export default function EmployeeRegistration({
               className="flex-1 bg-[#333333] rounded-l px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
             />
             <button
+              type="button"
               className="bg-[#333333] rounded-r px-4 py-3 text-white hover:bg-[#444444]"
               onClick={() => setEmailOtpSent(true)}
             >
@@ -74,6 +75,7 @@ export default function EmployeeRegistration({
               className="flex-1 bg-[#333333] rounded-l px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
             />
             <button
+              type="button"
               className="bg-[#333333] rounded-r px-4 py-3 text-white hover:bg-[#444444]"
               onClick={() => setPhoneOtpSent(true)}
             >
@@ -104,16 +106,16 @@ export default function EmployeeRegistration({
         {/* Buttons */}
         <div className="flex justify-center gap-4 mt-8">
           <button
-            onClick={onNext}
+            type="submit"
             className="px-10 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90"
           >
             Submit
           </button>
-          <button className="px-10 py-2 rounded bg-[#333333] text-white hover:bg-[#444444]">
+          <button type="reset" className="px-10 py-2 rounded bg-[#333333] text-white hover:bg-[#444444]">
             Reset
           </button>
         </div>
       </div>
-    </div>
+    </form>
   );
 }

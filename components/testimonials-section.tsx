@@ -50,29 +50,14 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleTestimonials, setVisibleTestimonials] = useState([]);
-  const intervalRef = useRef(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const visibleTestimonials = [
+    testimonials[(activeIndex - 1 + testimonials.length) % testimonials.length],
+    testimonials[activeIndex],
+    testimonials[(activeIndex + 1) % testimonials.length],
+  ];
 
-  // Function to get visible testimonials based on active index
-  const updateVisibleTestimonials = (index) => {
-    const totalTestimonials = testimonials.length;
-
-    // Calculate previous, current and next indices with wrapping
-    const prevIndex = (index - 1 + totalTestimonials) % totalTestimonials;
-    const nextIndex = (index + 1) % totalTestimonials;
-
-    setVisibleTestimonials([
-      testimonials[prevIndex],
-      testimonials[index],
-      testimonials[nextIndex],
-    ]);
-  };
-
-  // Initialize visible testimonials
   useEffect(() => {
-    updateVisibleTestimonials(activeIndex);
-
-    // Auto-rotate testimonials
     intervalRef.current = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
     }, 5000);
@@ -84,10 +69,12 @@ export default function TestimonialsSection() {
     };
   }, []);
 
-  // Update visible testimonials when active index changes
-  useEffect(() => {
-    updateVisibleTestimonials(activeIndex);
-  }, [activeIndex]);
+  const restartAutoRotate = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+  };
 
   // Handle navigation
   const goToPrev = () => {
@@ -96,36 +83,19 @@ export default function TestimonialsSection() {
     );
 
     // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
+    restartAutoRotate();
   };
 
   const goToNext = () => {
     setActiveIndex((prev) => (prev + 1) % testimonials.length);
 
     // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
+    restartAutoRotate();
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = (index: number) => {
     setActiveIndex(index);
-
-    // Reset interval timer when manually navigating
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
-    }
+    restartAutoRotate();
   };
 
   return (
@@ -138,6 +108,7 @@ export default function TestimonialsSection() {
         <div className="relative">
           {/* Navigation buttons */}
           <button
+            type="button"
             onClick={goToPrev}
             className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
             aria-label="Previous testimonial"
@@ -146,6 +117,7 @@ export default function TestimonialsSection() {
           </button>
 
           <button
+            type="button"
             onClick={goToNext}
             className="absolute right-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
             aria-label="Next testimonial"
@@ -221,6 +193,7 @@ export default function TestimonialsSection() {
           <div className="flex justify-center space-x-2">
             {testimonials.map((_, index) => (
               <button
+                type="button"
                 key={index}
                 onClick={() => goToSlide(index)}
                 className={`w-3 h-3 rounded-full transition-colors ${

@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import { Play } from "lucide-react"
 
 export default function LoginSection() {
+  const [loginMessage, setLoginMessage] = useState("");
   return (
     <section className="py-16 bg-[#000c2a]">
       <div className="max-w-5xl mx-auto px-6">
@@ -180,7 +184,7 @@ export default function LoginSection() {
             <div className="w-full">
               <h2 className="text-xl font-bold text-white mb-6">Sign in to Skill Kwiz</h2>
 
-              <form className="space-y-4">
+              <form onSubmit={(event) => { event.preventDefault(); setLoginMessage("Sign-in is unavailable because this demo is not connected to an authentication service."); }} className="space-y-4">
                 <div>
                   <input
                     type="email"
@@ -202,7 +206,7 @@ export default function LoginSection() {
                     <input type="checkbox" className="h-4 w-4 mr-2" />
                     Remember me
                   </label>
-                  <a href="#" className="text-white hover:underline">
+                  <a href="mailto:info@skillkwiz.com?subject=Password%20Reset%20Request" className="text-white hover:underline">
                     Forget Password?
                   </a>
                 </div>
@@ -213,11 +217,12 @@ export default function LoginSection() {
                 >
                   Sign In
                 </button>
+                {loginMessage && <p role="status" className="text-center text-sm text-white">{loginMessage}</p>}
 
                 <div className="text-center text-white">
                   <p className="mb-2">— Or Login with —</p>
                   <div className="flex justify-center space-x-4">
-                    <button className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <button type="button" disabled aria-label="Google sign-in is not configured" title="Google sign-in is not configured" className="w-10 h-10 bg-white rounded-full flex items-center justify-center disabled:cursor-not-allowed disabled:opacity-60">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
@@ -226,7 +231,7 @@ export default function LoginSection() {
                         <path d="M17.2 10.8H12.8V7.2H11.2V10.8H6.8V12.4H11.2V16H12.8V12.4H17.2V10.8Z" fill="#DB4437" />
                       </svg>
                     </button>
-                    <button className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <button type="button" disabled aria-label="Apple sign-in is not configured" title="Apple sign-in is not configured" className="w-10 h-10 bg-white rounded-full flex items-center justify-center disabled:cursor-not-allowed disabled:opacity-60">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M17.0532 12.5282C17.0699 14.0268 17.6762 15.4512 18.7212 16.4962C18.7678 16.5428 18.7911 16.6077 18.7857 16.6733C18.5987 17.6267 18.2697 18.5467 17.8122 19.3992C17.4222 20.1372 16.5372 21.0792 15.6392 21.0852C14.8042 21.0912 14.5022 20.6142 13.5372 20.6142C12.5722 20.6142 12.2342 21.0672 11.4522 21.0912C10.6042 21.1152 9.63221 20.0702 9.23421 19.3362C8.0022 17.3882 7.0252 13.7852 8.3042 11.3582C8.9342 10.1522 10.1042 9.3882 11.3642 9.3642C12.1762 9.3402 12.9342 9.8702 13.4582 9.8702C13.9822 9.8702 14.9232 9.2342 15.9192 9.3402C16.7372 9.3882 17.4702 9.7782 17.9822 10.4022C17.9941 10.4156 18.0026 10.4319 18.0069 10.4496C18.0112 10.4673 18.0111 10.4857 18.0067 10.5033C17.7647 11.1953 17.0622 12.0073 17.0532 12.5282Z"

@@ -53,7 +53,7 @@ export default function BlogPage() {
               {blogPosts.map((post, index) => (
                 <div
                   key={index}
-                  className="flex flex-col group cursor-pointer"
+                  className="flex flex-col group"
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >

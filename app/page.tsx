@@ -21,7 +21,7 @@ export default function HomePage() {
             <Link href="/services" className="inline-flex rounded-full bg-[#f73e5d] px-7 py-3 font-semibold text-white transition hover:bg-[#df2e4c]">Get Started</Link>
           </div>
           <div className="overflow-hidden rounded-2xl shadow-lg">
-            <video className="aspect-video w-full bg-slate-900 object-cover" controls playsInline preload="metadata" poster="/images/homepage/call-center-img.png" aria-label="SkillKwiz assessment center video">
+            <video className="aspect-video w-full bg-slate-900 object-cover" controls playsInline preload="metadata" poster="/images/homepage/video-thumbnail.jpg" aria-label="SkillKwiz assessment center video">
               <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>

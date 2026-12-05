@@ -29,7 +29,7 @@ export default function SiteHeader() {
         </div>
         <div className="flex shrink-0 items-center gap-1.5 lg:hidden sm:gap-3">
           <a href="/services?signup=employee" className="rounded-full bg-[#f6c648] px-3 py-2 text-xs font-bold text-[#173b69] sm:px-4 sm:text-sm">Sign Up</a>
-          <button className="rounded p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen}>{isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
+          <button type="button" className="rounded p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen}>{isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
         </div>
       </nav>
       {isMenuOpen && <div className="absolute inset-x-0 top-full flex flex-col gap-1 bg-[#335f92] px-4 pb-4 shadow-lg lg:hidden">{links.map(([label, href]) => <Link key={href} href={href} onClick={() => setIsMenuOpen(false)} className={`rounded px-4 py-3 ${pathname === href ? "bg-white/10 text-yellow-300" : "text-white"}`}>{label}</Link>)}</div>}

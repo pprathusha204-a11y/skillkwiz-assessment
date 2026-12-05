@@ -11,11 +11,11 @@ export default function Footer() {
               innovative assessment solutions and best-in-class support.
             </p>
             <div className="text-sm">
-              <a href="/contact" className="hover:underline">
+              <a href="mailto:info@skillkwiz.com?subject=Contact%20Request" className="hover:underline">
                 Contact
               </a>
               <span className="mx-2">|</span>
-              <a href="/sales" className="hover:underline">
+              <a href="mailto:info@skillkwiz.com?subject=Sales%20Enquiry" className="hover:underline">
                 Sales
               </a>
             </div>
@@ -41,12 +41,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/resources" className="hover:underline">
+                <a href="/blog" className="hover:underline">
                   Resources
                 </a>
               </li>
               <li>
-                <a href="/investors" className="hover:underline">
+                <a href="mailto:info@skillkwiz.com?subject=Investor%20Enquiry" className="hover:underline">
                   Investors
                 </a>
               </li>

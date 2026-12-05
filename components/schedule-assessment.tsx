@@ -5,6 +5,9 @@ import { Info, Calendar, Clock } from "lucide-react";
 
 export default function ScheduleAssessment() {
   const [selectedCompany, setSelectedCompany] = useState<string>("microsoft");
+  const selectedEmployer = selectedCompany.startsWith("facebook")
+    ? "Facebook"
+    : selectedCompany.charAt(0).toUpperCase() + selectedCompany.slice(1);
 
   return (
     <div className="text-white">
@@ -18,14 +21,15 @@ export default function ScheduleAssessment() {
       <div className="space-y-8">
         {/* Message */}
         <p className="text-center text-lg">
-          Great!! multiple employers have authorised you to take a skin
-          assessment with SkillKwizz . Choose one. You can revisit this page to
-          schedule for others
+          Several employers have authorized you to take a skill assessment with
+          SkillKwiz. Choose an employer. You can return here to schedule another
+          assessment.
         </p>
 
         {/* Company Selection */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "microsoft" ? "border-2 border-green-500" : ""
             }`}
@@ -39,6 +43,7 @@ export default function ScheduleAssessment() {
             Microsoft
           </button>
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "google" ? "border-2 border-green-500" : ""
             }`}
@@ -52,6 +57,7 @@ export default function ScheduleAssessment() {
             Google
           </button>
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "amazon" ? "border-2 border-green-500" : ""
             }`}
@@ -68,6 +74,7 @@ export default function ScheduleAssessment() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "facebook1" ? "border-2 border-green-500" : ""
             }`}
@@ -81,6 +88,7 @@ export default function ScheduleAssessment() {
             Facebook
           </button>
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "facebook2" ? "border-2 border-green-500" : ""
             }`}
@@ -99,8 +107,7 @@ export default function ScheduleAssessment() {
         <div className="bg-[#2d5184]/80 rounded-lg p-4 flex items-start gap-3">
           <Info className="w-6 h-6 text-white mt-1" />
           <p>
-            Microsoft has authorized you to take an assessment for C#, SQL
-            Server, Web2.0, and React.
+            Your selected employer for this assessment is {selectedEmployer}.
           </p>
         </div>
 
@@ -267,7 +274,7 @@ export default function ScheduleAssessment() {
 
         {/* Submit Button */}
         <div className="flex justify-center mt-8">
-          <button className="px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90">
+          <button type="button" className="px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90" title="Assessment scheduling is not connected to a booking service">
             Submit
           </button>
         </div>

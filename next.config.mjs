@@ -16,11 +16,12 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  outputFileTracingRoot: process.cwd(),
   images: {
     unoptimized: true,
+  },
+  turbopack: {
+    root: process.cwd(),
   },
   experimental: {
     webpackBuildWorker: true,

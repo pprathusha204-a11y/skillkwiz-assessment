@@ -110,7 +110,7 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
 
         {/* Forgot Password */}
         <div className="text-right">
-          <a href="#" className="text-blue-400 hover:text-blue-300 text-sm">
+          <a href="mailto:info@skillkwiz.com?subject=Password%20Reset%20Request" className="text-blue-400 hover:text-blue-300 text-sm">
             Forgot Password?
           </a>
         </div>
